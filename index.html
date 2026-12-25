@@ -1,12 +1,182 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Whiteboard</title>
-<meta http-equiv="refresh" content="0; url=https://citromoseper.github.io/Whiteboard-site/">
-<link rel="canonical" href="https://citromoseper.github.io/Whiteboard-site/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whiteboard, Circuit Lab, Physics Lab and Chemistry Lab</title>
+<meta name="description" content="Four free apps that run in your browser: a whiteboard, a circuit simulator, a physics sandbox and a chemistry bench. Choose one and open it.">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* no storage: the system's */ }</script>
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 600 800; font-display: swap; src: url(fonts/bricolage-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 600 800; font-display: swap; src: url(fonts/bricolage-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url(fonts/inter-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url(fonts/inter-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url(fonts/inter-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url(fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { color-scheme: light; --bg: #fbfbfa; --card: #fff; --ink: #1d1d1f; --ink-2: #48484c; --line: rgba(0,0,0,0.08); --dot: rgba(29,29,31,0.16); --fill: rgba(0,0,0,0.06); --mark: #ffe14d; --ink-3: #5c5c60; --nav: #3a3a3e; --line-2: rgba(0, 0, 0, 0.12); --accent: #1a6bff; --shadow-big: 0 2px 6px rgba(0, 0, 0, 0.05), 0 30px 70px rgba(0, 0, 0, 0.14); --shadow: 0 2px 6px rgba(0,0,0,0.05), 0 18px 44px rgba(0,0,0,0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #161618; --card: #1f1f22; --ink: #f2f2f4; --ink-2: #b4b4ba; --line: rgba(255,255,255,0.1); --dot: rgba(255,255,255,0.13); --fill: rgba(255,255,255,0.09); --mark: rgba(255,225,77,0.45); --ink-3: #9a9aa0; --nav: #d0d0d6; --line-2: rgba(255, 255, 255, 0.16); --accent: #4d8dff; --shadow-big: 0 2px 6px rgba(0, 0, 0, 0.3), 0 30px 70px rgba(0, 0, 0, 0.5); --shadow: 0 2px 6px rgba(0,0,0,0.3), 0 18px 44px rgba(0,0,0,0.4); color-scheme: dark; } :root:not([data-theme="light"]) .shot .light, :root[data-theme="light"] .shot .dark { display: none; } }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .shot .dark { display: none; } }
+:root[data-theme="dark"] { --bg: #161618; --card: #1f1f22; --ink: #f2f2f4; --ink-2: #b4b4ba; --line: rgba(255,255,255,0.1); --dot: rgba(255,255,255,0.13); --fill: rgba(255,255,255,0.09); --mark: rgba(255,225,77,0.45); --ink-3: #9a9aa0; --nav: #d0d0d6; --line-2: rgba(255, 255, 255, 0.16); --accent: #4d8dff; --shadow-big: 0 2px 6px rgba(0, 0, 0, 0.3), 0 30px 70px rgba(0, 0, 0, 0.5); --shadow: 0 2px 6px rgba(0,0,0,0.3), 0 18px 44px rgba(0,0,0,0.4); color-scheme: dark; }
+:root[data-theme="dark"] .shot .light { display: none; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg) radial-gradient(var(--dot) 1.2px, transparent 1.3px) 0 0 / 26px 26px; color: var(--ink); font: 400 16px/1.5 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+.display { font-family: 'Bricolage Grotesque', Inter, system-ui, sans-serif; letter-spacing: -0.02em; }
+:lang(ar) .display, :lang(hi) .display { letter-spacing: 0; }
+:focus-visible { outline: 3px solid #4d8dff; outline-offset: 3px; }
+.tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 16px 20px 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+/* (the language menu and the theme switch are the four sites' own: css/site.css there) */
+.lang { position: relative; }
+.lang > button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line-2); color: var(--nav); font-size: 14px; font-weight: 500;
+}
+.lang > button:hover { color: var(--ink); border-color: var(--ink-3); }
+.lang svg { width: 18px; height: 18px; flex: none; }
+.lang ul {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; margin: 0; padding: 6px; list-style: none;
+  min-width: 220px; max-height: min(70vh, 520px); overflow-y: auto; border-radius: 16px;
+  background: var(--card); border: 1px solid var(--line-2); box-shadow: var(--shadow-big);
+}
+[dir="rtl"] .lang ul { right: auto; left: 0; }
+.lang ul[hidden] { display: none; }
+.lang li a { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 10px; text-align: start; font-size: 15px; color: var(--ink); text-decoration: none; }
+.lang li a:hover, .lang li a:focus-visible { background: var(--line); color: var(--ink); }
+.lang li a small { color: var(--ink-3); }
+.lang li a[aria-current="true"] { font-weight: 600; color: var(--accent); }
+
+/* Theme switch: a real switch; on = dark */
+.theme-switch {
+  position: relative; width: 58px; height: 32px; border-radius: 999px; flex: none;
+  background: var(--line-2); border: 1px solid var(--line-2); transition: background-color 250ms ease;
+}
+.theme-switch .knob {
+  position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 50%;
+  background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); display: grid; place-items: center;
+  transition: transform 250ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.theme-switch svg { width: 16px; height: 16px; }
+.theme-switch .moon { display: none; }
+.theme-switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.theme-switch[aria-checked="true"] .knob { transform: translateX(26px); background: #161618; }
+.theme-switch[aria-checked="true"] .sun { display: none; }
+.theme-switch[aria-checked="true"] .moon { display: block; }
+[dir="rtl"] .theme-switch .knob { left: auto; right: 2px; }
+[dir="rtl"] .theme-switch[aria-checked="true"] .knob { transform: translateX(-26px); }
+main { width: 100%; max-width: 1000px; margin: auto; padding: 0 24px 24px; }
+h1 { margin: 0; text-align: center; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; font-weight: 750; text-wrap: balance; }
+h1 span { background: linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 92%, transparent 92%); }
+.sub { margin: 8px 0 24px; text-align: center; font-size: 1.125rem; color: var(--ink-2); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--card); box-shadow: var(--shadow); }
+.whiteboard { --c: #1a6bff; } .circuit { --c: #0f8a40; } .physics { --c: #7a3ff2; } .chemistry { --c: #a3152f; }
+.shot { display: block; overflow: hidden; border-bottom: 1px solid var(--line); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 12 / 5; object-fit: cover; transition: transform 0.35s ease; }
+.card:hover .shot img { transform: scale(1.025); }
+.what { display: flex; gap: 14px; align-items: center; padding: 14px 20px 0; flex: 1; }
+.what img { flex: none; }
+h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; font-weight: 700; }
+.what p { margin: 2px 0 0; color: var(--ink-2); }
+.go { display: flex; gap: 10px; padding: 14px 20px 18px; }
+.go a { flex: 1 1 auto; min-height: 44px; display: grid; place-items: center; padding: 6px 14px; border-radius: 23px; font-weight: 600; text-align: center; text-decoration: none; }
+.open { background: var(--c); color: #fff; } .open:hover { filter: brightness(1.12); }
+.site { background: var(--fill); color: var(--ink); } .site:hover { background: var(--line); }
+footer { padding: 0 24px 24px; text-align: center; font-size: 0.875rem; color: var(--ink-2); }
+footer a { color: inherit; }
+@media (max-width: 720px) { #lang-name { display: none; } .lang > button { padding: 0 10px; } .cards { grid-template-columns: 1fr; gap: 18px; } main { padding: 14px 16px 28px; } .sub { margin-bottom: 22px; } }
+@media (prefers-reduced-motion: reduce) { .theme-switch .knob { transition: none; } .shot img { transition: none; } .card:hover .shot img { transform: none; } }
+</style>
 </head>
 <body>
-<p><a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a></p>
+<div class="tools">
+  <div class="lang">
+    <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+      <span id="lang-name">English</span>
+    </button>
+    <ul id="lang-list" hidden><li><a href="#" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="#" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="#" hreflang="en" lang="en" data-lang="en" aria-current="true"><span>English</span><small></small></a></li><li><a href="#" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="#" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="#" hreflang="hi" lang="hi" data-lang="hi"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="#" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="#" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="#" hreflang="ja" lang="ja" data-lang="ja"><span>日本語</span><small>Japanese</small></a></li><li><a href="#" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="#" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="#" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="#" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="#" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+  </div>
+  <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
+    <span class="knob">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </span>
+  </button>
+</div>
+<main>
+  <h1 class="display"><span data-t="h">What would you like to open?</span></h1>
+  <p class="sub" data-t="s">Four free apps that run in your browser.</p>
+  <div class="cards">
+    <article class="card whiteboard">
+      <a class="shot" href="https://citromoseper.github.io/Whiteboard/" tabindex="-1" aria-hidden="true"><img class="light" src="img/whiteboard-light.webp" alt="" width="960" height="400"><img class="dark" src="img/whiteboard-dark.webp" alt="" width="960" height="400" loading="lazy"></a>
+      <div class="what"><img src="img/whiteboard.svg" alt="" width="52" height="52"><div><h2 class="display">Whiteboard</h2><p data-t="whiteboard">Think on an endless page.</p></div></div>
+      <div class="go"><a class="open" href="https://citromoseper.github.io/Whiteboard/" aria-label="Whiteboard: Open the app" data-n="Whiteboard" data-t="open">Open the app</a><a class="site" href="https://citromoseper.github.io/Whiteboard-site/" aria-label="Whiteboard: Visit its site" data-n="Whiteboard" data-t="site">Visit its site</a></div>
+    </article>
+    <article class="card circuit">
+      <a class="shot" href="https://citromoseper.github.io/Circuit-Lab/" tabindex="-1" aria-hidden="true"><img class="light" src="img/circuit-light.webp" alt="" width="960" height="400"><img class="dark" src="img/circuit-dark.webp" alt="" width="960" height="400" loading="lazy"></a>
+      <div class="what"><img src="img/circuit.svg" alt="" width="52" height="52"><div><h2 class="display">Circuit Lab</h2><p data-t="circuit">Build a circuit. Watch it run.</p></div></div>
+      <div class="go"><a class="open" href="https://citromoseper.github.io/Circuit-Lab/" aria-label="Circuit Lab: Open the app" data-n="Circuit Lab" data-t="open">Open the app</a><a class="site" href="https://citromoseper.github.io/Circuit-Lab-site/" aria-label="Circuit Lab: Visit its site" data-n="Circuit Lab" data-t="site">Visit its site</a></div>
+    </article>
+    <article class="card physics">
+      <a class="shot" href="https://citromoseper.github.io/Physics-Lab/" tabindex="-1" aria-hidden="true"><img class="light" src="img/physics-light.webp" alt="" width="960" height="400"><img class="dark" src="img/physics-dark.webp" alt="" width="960" height="400" loading="lazy"></a>
+      <div class="what"><img src="img/physics.svg" alt="" width="52" height="52"><div><h2 class="display">Physics Lab</h2><p data-t="physics">Build a machine. Watch it move.</p></div></div>
+      <div class="go"><a class="open" href="https://citromoseper.github.io/Physics-Lab/" aria-label="Physics Lab: Open the app" data-n="Physics Lab" data-t="open">Open the app</a><a class="site" href="https://citromoseper.github.io/Physics-Lab-site/" aria-label="Physics Lab: Visit its site" data-n="Physics Lab" data-t="site">Visit its site</a></div>
+    </article>
+    <article class="card chemistry">
+      <a class="shot" href="https://citromoseper.github.io/Chemistry-Lab/" tabindex="-1" aria-hidden="true"><img class="light" src="img/chemistry-light.webp" alt="" width="960" height="400"><img class="dark" src="img/chemistry-dark.webp" alt="" width="960" height="400" loading="lazy"></a>
+      <div class="what"><img src="img/chemistry.svg" alt="" width="52" height="52"><div><h2 class="display">Chemistry Lab</h2><p data-t="chemistry">Pour it in. See what happens.</p></div></div>
+      <div class="go"><a class="open" href="https://citromoseper.github.io/Chemistry-Lab/" aria-label="Chemistry Lab: Open the app" data-n="Chemistry Lab" data-t="open">Open the app</a><a class="site" href="https://citromoseper.github.io/Chemistry-Lab-site/" aria-label="Chemistry Lab: Visit its site" data-n="Chemistry Lab" data-t="site">Visit its site</a></div>
+    </article>
+  </div>
+</main>
+<footer>Nemes Dániel © 2026-now · <a href="https://github.com/CITROMOSEPER">GitHub</a> · <a href="https://ko-fi.com/citromoseper">Ko-fi</a></footer>
+<script>
+// The texts in the other languages. The choices (site.lang, site.theme) are the ones the four sites use too.
+const T = {
+  en: {"h": "What would you like to open?", "s": "Four free apps that run in your browser.", "site": "Visit its site", "whiteboard": "Think on an endless page.", "open": "Open the app", "dark": "Dark mode", "lang": "Language", "circuit": "Build a circuit. Watch it run.", "physics": "Build a machine. Watch it move.", "chemistry": "Pour it in. See what happens."},
+  ar: {"h": "ماذا تريد أن تفتح؟", "s": "أربعة تطبيقات مجانية تعمل في متصفحك.", "site": "زيارة الموقع", "whiteboard": "فكّر على صفحة لا نهاية لها.", "open": "افتح التطبيق", "dark": "الوضع الداكن", "lang": "اللغة", "circuit": "ابنِ دائرة. شاهدها تعمل.", "physics": "ابنِ آلة. وشاهدها تتحرك.", "chemistry": "صُبّه. وشاهد ما يحدث."},
+  zh: {"h": "想打开哪一个？", "s": "四款免费应用，在浏览器中即可使用。", "site": "访问网站", "whiteboard": "在 无限的页面上思考。", "open": "打开应用", "dark": "深色模式", "lang": "语言", "circuit": "搭一个电路。 看着它运行。", "physics": "搭一台机器。 看它动起来。", "chemistry": "倒进去。 看看会发生什么。"},
+  fr: {"h": "Que voulez-vous ouvrir ?", "s": "Quatre apps gratuites qui fonctionnent dans votre navigateur.", "site": "Voir le site", "whiteboard": "Réfléchissez sur une page sans fin.", "open": "Ouvrir l’app", "dark": "Mode sombre", "lang": "Langue", "circuit": "Construisez un circuit. Regardez-le fonctionner.", "physics": "Construisez une machine. Regardez-la bouger.", "chemistry": "Versez. Regardez ce qui se passe."},
+  de: {"h": "Was möchtest du öffnen?", "s": "Vier kostenlose Apps, die im Browser laufen.", "site": "Zur Website", "whiteboard": "Denk auf einer endlosen Seite.", "open": "App öffnen", "dark": "Dunkelmodus", "lang": "Sprache", "circuit": "Bau eine Schaltung. Sieh ihr beim Laufen zu.", "physics": "Bau eine Maschine. Sieh, wie sie sich bewegt.", "chemistry": "Gieß es hinein. Sieh, was passiert."},
+  hi: {"h": "आप क्या खोलना चाहेंगे?", "s": "चार मुफ़्त ऐप, जो आपके ब्राउज़र में चलते हैं।", "site": "वेबसाइट देखें", "whiteboard": "एक अंतहीन पन्ने पर सोचिए।", "open": "ऐप खोलें", "dark": "डार्क मोड", "lang": "भाषा", "circuit": "सर्किट बनाइए। उसे चलते देखिए।", "physics": "एक मशीन बनाएँ। उसे चलते देखें।", "chemistry": "उड़ेलें। देखें क्या होता है।"},
+  hu: {"h": "Mit szeretnél megnyitni?", "s": "Négy ingyenes alkalmazás, amely a böngésződben fut.", "site": "Weboldal", "whiteboard": "Gondolkodj egy végtelen lapon.", "open": "Alkalmazás megnyitása", "dark": "Sötét mód", "lang": "Nyelv", "circuit": "Építs egy áramkört. Nézd, ahogy működik.", "physics": "Építs gépet. Nézd, ahogy mozog.", "chemistry": "Öntsd bele. Nézd, mi történik."},
+  it: {"h": "Che cosa vuoi aprire?", "s": "Quattro app gratuite che funzionano nel browser.", "site": "Visita il sito", "whiteboard": "Pensa su una pagina infinita.", "open": "Apri l’app", "dark": "Modalità scura", "lang": "Lingua", "circuit": "Costruisci un circuito. Guardalo funzionare.", "physics": "Costruisci una macchina. Guardala muoversi.", "chemistry": "Versa. Guarda che succede."},
+  ja: {"h": "どれを開きますか？", "s": "ブラウザで動く、4つの無料アプリ。", "site": "サイトを見る", "whiteboard": "果てしないページで 考えよう。", "open": "アプリを開く", "dark": "ダークモード", "lang": "言語", "circuit": "回路を組んで、 動くのを見よう。", "physics": "機械を組み立てよう。 動くのを見よう。", "chemistry": "注いでみる。 何が起きる？"},
+  pt: {"h": "O que você quer abrir?", "s": "Quatro apps gratuitos que funcionam no navegador.", "site": "Ver o site", "whiteboard": "Pense numa página sem fim.", "open": "Abrir a app", "dark": "Modo escuro", "lang": "Idioma", "circuit": "Monte um circuito. Veja-o funcionar.", "physics": "Construa uma máquina. Veja-a se mover.", "chemistry": "Despeje. Veja o que acontece."},
+  ru: {"h": "Что вы хотите открыть?", "s": "Четыре бесплатных приложения, которые работают в браузере.", "site": "Перейти на сайт", "whiteboard": "Думайте на бесконечной странице.", "open": "Открыть приложение", "dark": "Тёмная тема", "lang": "Язык", "circuit": "Соберите схему. Посмотрите, как она работает.", "physics": "Соберите машину. Смотрите, как она движется.", "chemistry": "Налейте. Смотрите, что будет."},
+  es: {"h": "¿Qué quieres abrir?", "s": "Cuatro apps gratuitas que funcionan en tu navegador.", "site": "Ver el sitio", "whiteboard": "Piensa en una página infinita.", "open": "Abrir la app", "dark": "Modo oscuro", "lang": "Idioma", "circuit": "Construye un circuito. Míralo funcionar.", "physics": "Construye una máquina. Mira cómo se mueve.", "chemistry": "Viértelo. Mira qué pasa."},
+  tr: {"h": "Hangisini açmak istersiniz?", "s": "Tarayıcınızda çalışan dört ücretsiz uygulama.", "site": "Siteye git", "whiteboard": "Sonsuz bir sayfada düşünün.", "open": "Uygulamayı aç", "dark": "Karanlık mod", "lang": "Dil", "circuit": "Bir devre kurun. Çalışmasını izleyin.", "physics": "Bir makine kurun. Hareketini izleyin.", "chemistry": "Dökün. Ne olacağını görün."},
+  uk: {"h": "Що ви хочете відкрити?", "s": "Чотири безкоштовні застосунки, що працюють у браузері.", "site": "Перейти на сайт", "whiteboard": "Думайте на нескінченній сторінці.", "open": "Відкрити застосунок", "dark": "Темна тема", "lang": "Мова", "circuit": "Зберіть схему. Подивіться, як вона працює.", "physics": "Складіть машину. Дивіться, як вона рухається.", "chemistry": "Налийте. Дивіться, що буде."},
+};
+const root = document.documentElement, $ = (q) => document.querySelector(q), sys = matchMedia('(prefers-color-scheme: dark)'), list = $('#lang-list'), btn = $('#lang-btn'), sw = $('#theme-switch');
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* no storage */ } } };
+
+/* ---- Language: the one chosen here or on a site, else the browser's ---- */
+function show(l) {
+  const t = T[l]; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; btn.setAttribute('aria-label', t.lang); sw.setAttribute('aria-label', t.dark); sw.title = t.dark;
+  for (const a of list.querySelectorAll('a')) { const on = a.dataset.lang === l; if (on) { a.setAttribute('aria-current', 'true'); $('#lang-name').textContent = a.firstChild.textContent; } else a.removeAttribute('aria-current'); }
+  for (const e of document.querySelectorAll('[data-t]')) { e.textContent = t[e.dataset.t]; if (e.dataset.n) e.setAttribute('aria-label', `${e.dataset.n}: ${e.textContent}`); }
+}
+function language() { const kept = store.get('site.lang'), own = (navigator.languages || [navigator.language]).map((l) => String(l).toLowerCase().split('-')[0]).find((l) => Object.hasOwn(T, l)); show(kept && Object.hasOwn(T, kept) ? kept : own || 'en'); }
+const closeLang = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+btn.onclick = () => { const open = list.hidden; list.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) (list.querySelector('[aria-current="true"]') || list.querySelector('a')).focus(); };
+list.onclick = (e) => { const a = e.target.closest('a[data-lang]'); if (!a) return; e.preventDefault(); store.set('site.lang', a.dataset.lang); show(a.dataset.lang); closeLang(); btn.focus(); };
+list.onkeydown = (e) => { const L = [...list.querySelectorAll('a')], i = L.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); L[(i + d + L.length) % L.length].focus(); } else if (e.key === 'Escape') { closeLang(); btn.focus(); } };
+document.addEventListener('click', (e) => { if (!e.target.closest('.lang')) closeLang(); });
+
+/* ---- Theme: the system's until the switch is used, here or on a site ---- */
+const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : sys.matches), mark = () => sw.setAttribute('aria-checked', String(isDark()));
+function theme() { const t = store.get('site.theme'); if (t === 'light' || t === 'dark') root.dataset.theme = t; else delete root.dataset.theme; mark(); }
+sw.onclick = () => { const to = isDark() ? 'light' : 'dark'; store.set('site.theme', (to === 'dark') === sys.matches ? null : to); theme(); };
+sys.onchange = mark;
+
+/* Also when one comes back here from a site, or chooses in another tab. */
+const both = () => { language(); theme(); }; both(); addEventListener('storage', both); addEventListener('pageshow', (e) => { if (e.persisted) both(); });
+</script>
 </body>
 </html>
