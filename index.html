@@ -9,6 +9,8 @@
 <meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://citromoseper.github.io/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { const t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* no storage: the system's */ }</script>
 <style>
@@ -31,13 +33,14 @@ body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-dir
 .tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 16px 20px 0; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 /* (the language menu and the theme switch are the four sites' own: css/site.css there) */
+#install[hidden] { display: none; }
 .lang { position: relative; }
-.lang > button {
+.lang > button, #install {
   display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px;
   border: 1px solid var(--line-2); color: var(--nav); font-size: 14px; font-weight: 500;
 }
-.lang > button:hover { color: var(--ink); border-color: var(--ink-3); }
-.lang svg { width: 18px; height: 18px; flex: none; }
+.lang > button:hover, #install:hover { color: var(--ink); border-color: var(--ink-3); }
+.lang svg, #install svg { width: 18px; height: 18px; flex: none; }
 .lang ul {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; margin: 0; padding: 6px; list-style: none;
   min-width: 220px; max-height: min(70vh, 520px); overflow-y: auto; border-radius: 16px;
@@ -94,6 +97,7 @@ footer a { color: inherit; }
 </head>
 <body>
 <div class="tools">
+  <button id="install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.500 16.500 11M5 20h14"/></svg><span data-t="install">Install</span></button>
   <div class="lang">
     <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
@@ -138,20 +142,20 @@ footer a { color: inherit; }
 <script>
 // The texts in the other languages. The choices (site.lang, site.theme) are the ones the four sites use too.
 const T = {
-  en: {"h": "What would you like to open?", "s": "Four free apps that run in your browser.", "site": "Visit its site", "whiteboard": "Think on an endless page.", "open": "Open the app", "dark": "Dark mode", "lang": "Language", "circuit": "Build a circuit. Watch it run.", "physics": "Build a machine. Watch it move.", "chemistry": "Pour it in. See what happens."},
-  ar: {"h": "ماذا تريد أن تفتح؟", "s": "أربعة تطبيقات مجانية تعمل في متصفحك.", "site": "زيارة الموقع", "whiteboard": "فكّر على صفحة لا نهاية لها.", "open": "افتح التطبيق", "dark": "الوضع الداكن", "lang": "اللغة", "circuit": "ابنِ دائرة. شاهدها تعمل.", "physics": "ابنِ آلة. وشاهدها تتحرك.", "chemistry": "صُبّه. وشاهد ما يحدث."},
-  zh: {"h": "想打开哪一个？", "s": "四款免费应用，在浏览器中即可使用。", "site": "访问网站", "whiteboard": "在 无限的页面上思考。", "open": "打开应用", "dark": "深色模式", "lang": "语言", "circuit": "搭一个电路。 看着它运行。", "physics": "搭一台机器。 看它动起来。", "chemistry": "倒进去。 看看会发生什么。"},
-  fr: {"h": "Que voulez-vous ouvrir ?", "s": "Quatre apps gratuites qui fonctionnent dans votre navigateur.", "site": "Voir le site", "whiteboard": "Réfléchissez sur une page sans fin.", "open": "Ouvrir l’app", "dark": "Mode sombre", "lang": "Langue", "circuit": "Construisez un circuit. Regardez-le fonctionner.", "physics": "Construisez une machine. Regardez-la bouger.", "chemistry": "Versez. Regardez ce qui se passe."},
-  de: {"h": "Was möchtest du öffnen?", "s": "Vier kostenlose Apps, die im Browser laufen.", "site": "Zur Website", "whiteboard": "Denk auf einer endlosen Seite.", "open": "App öffnen", "dark": "Dunkelmodus", "lang": "Sprache", "circuit": "Bau eine Schaltung. Sieh ihr beim Laufen zu.", "physics": "Bau eine Maschine. Sieh, wie sie sich bewegt.", "chemistry": "Gieß es hinein. Sieh, was passiert."},
-  hi: {"h": "आप क्या खोलना चाहेंगे?", "s": "चार मुफ़्त ऐप, जो आपके ब्राउज़र में चलते हैं।", "site": "वेबसाइट देखें", "whiteboard": "एक अंतहीन पन्ने पर सोचिए।", "open": "ऐप खोलें", "dark": "डार्क मोड", "lang": "भाषा", "circuit": "सर्किट बनाइए। उसे चलते देखिए।", "physics": "एक मशीन बनाएँ। उसे चलते देखें।", "chemistry": "उड़ेलें। देखें क्या होता है।"},
-  hu: {"h": "Mit szeretnél megnyitni?", "s": "Négy ingyenes alkalmazás, amely a böngésződben fut.", "site": "Weboldal", "whiteboard": "Gondolkodj egy végtelen lapon.", "open": "Alkalmazás megnyitása", "dark": "Sötét mód", "lang": "Nyelv", "circuit": "Építs egy áramkört. Nézd, ahogy működik.", "physics": "Építs gépet. Nézd, ahogy mozog.", "chemistry": "Öntsd bele. Nézd, mi történik."},
-  it: {"h": "Che cosa vuoi aprire?", "s": "Quattro app gratuite che funzionano nel browser.", "site": "Visita il sito", "whiteboard": "Pensa su una pagina infinita.", "open": "Apri l’app", "dark": "Modalità scura", "lang": "Lingua", "circuit": "Costruisci un circuito. Guardalo funzionare.", "physics": "Costruisci una macchina. Guardala muoversi.", "chemistry": "Versa. Guarda che succede."},
-  ja: {"h": "どれを開きますか？", "s": "ブラウザで動く、4つの無料アプリ。", "site": "サイトを見る", "whiteboard": "果てしないページで 考えよう。", "open": "アプリを開く", "dark": "ダークモード", "lang": "言語", "circuit": "回路を組んで、 動くのを見よう。", "physics": "機械を組み立てよう。 動くのを見よう。", "chemistry": "注いでみる。 何が起きる？"},
-  pt: {"h": "O que você quer abrir?", "s": "Quatro apps gratuitos que funcionam no navegador.", "site": "Ver o site", "whiteboard": "Pense numa página sem fim.", "open": "Abrir a app", "dark": "Modo escuro", "lang": "Idioma", "circuit": "Monte um circuito. Veja-o funcionar.", "physics": "Construa uma máquina. Veja-a se mover.", "chemistry": "Despeje. Veja o que acontece."},
-  ru: {"h": "Что вы хотите открыть?", "s": "Четыре бесплатных приложения, которые работают в браузере.", "site": "Перейти на сайт", "whiteboard": "Думайте на бесконечной странице.", "open": "Открыть приложение", "dark": "Тёмная тема", "lang": "Язык", "circuit": "Соберите схему. Посмотрите, как она работает.", "physics": "Соберите машину. Смотрите, как она движется.", "chemistry": "Налейте. Смотрите, что будет."},
-  es: {"h": "¿Qué quieres abrir?", "s": "Cuatro apps gratuitas que funcionan en tu navegador.", "site": "Ver el sitio", "whiteboard": "Piensa en una página infinita.", "open": "Abrir la app", "dark": "Modo oscuro", "lang": "Idioma", "circuit": "Construye un circuito. Míralo funcionar.", "physics": "Construye una máquina. Mira cómo se mueve.", "chemistry": "Viértelo. Mira qué pasa."},
-  tr: {"h": "Hangisini açmak istersiniz?", "s": "Tarayıcınızda çalışan dört ücretsiz uygulama.", "site": "Siteye git", "whiteboard": "Sonsuz bir sayfada düşünün.", "open": "Uygulamayı aç", "dark": "Karanlık mod", "lang": "Dil", "circuit": "Bir devre kurun. Çalışmasını izleyin.", "physics": "Bir makine kurun. Hareketini izleyin.", "chemistry": "Dökün. Ne olacağını görün."},
-  uk: {"h": "Що ви хочете відкрити?", "s": "Чотири безкоштовні застосунки, що працюють у браузері.", "site": "Перейти на сайт", "whiteboard": "Думайте на нескінченній сторінці.", "open": "Відкрити застосунок", "dark": "Темна тема", "lang": "Мова", "circuit": "Зберіть схему. Подивіться, як вона працює.", "physics": "Складіть машину. Дивіться, як вона рухається.", "chemistry": "Налийте. Дивіться, що буде."},
+  en: {"h": "What would you like to open?", "s": "Four free apps that run in your browser.", "site": "Visit its site", "whiteboard": "Think on an endless page.", "open": "Open the app", "dark": "Dark mode", "lang": "Language", "circuit": "Build a circuit. Watch it run.", "physics": "Build a machine. Watch it move.", "chemistry": "Pour it in. See what happens.", "install": "Install"},
+  ar: {"h": "ماذا تريد أن تفتح؟", "s": "أربعة تطبيقات مجانية تعمل في متصفحك.", "site": "زيارة الموقع", "whiteboard": "فكّر على صفحة لا نهاية لها.", "open": "افتح التطبيق", "dark": "الوضع الداكن", "lang": "اللغة", "circuit": "ابنِ دائرة. شاهدها تعمل.", "physics": "ابنِ آلة. وشاهدها تتحرك.", "chemistry": "صُبّه. وشاهد ما يحدث.", "install": "تثبيت"},
+  zh: {"h": "想打开哪一个？", "s": "四款免费应用，在浏览器中即可使用。", "site": "访问网站", "whiteboard": "在 无限的页面上思考。", "open": "打开应用", "dark": "深色模式", "lang": "语言", "circuit": "搭一个电路。 看着它运行。", "physics": "搭一台机器。 看它动起来。", "chemistry": "倒进去。 看看会发生什么。", "install": "安装"},
+  fr: {"h": "Que voulez-vous ouvrir ?", "s": "Quatre apps gratuites qui fonctionnent dans votre navigateur.", "site": "Voir le site", "whiteboard": "Réfléchissez sur une page sans fin.", "open": "Ouvrir l’app", "dark": "Mode sombre", "lang": "Langue", "circuit": "Construisez un circuit. Regardez-le fonctionner.", "physics": "Construisez une machine. Regardez-la bouger.", "chemistry": "Versez. Regardez ce qui se passe.", "install": "Installer"},
+  de: {"h": "Was möchtest du öffnen?", "s": "Vier kostenlose Apps, die im Browser laufen.", "site": "Zur Website", "whiteboard": "Denk auf einer endlosen Seite.", "open": "App öffnen", "dark": "Dunkelmodus", "lang": "Sprache", "circuit": "Bau eine Schaltung. Sieh ihr beim Laufen zu.", "physics": "Bau eine Maschine. Sieh, wie sie sich bewegt.", "chemistry": "Gieß es hinein. Sieh, was passiert.", "install": "Installieren"},
+  hi: {"h": "आप क्या खोलना चाहेंगे?", "s": "चार मुफ़्त ऐप, जो आपके ब्राउज़र में चलते हैं।", "site": "वेबसाइट देखें", "whiteboard": "एक अंतहीन पन्ने पर सोचिए।", "open": "ऐप खोलें", "dark": "डार्क मोड", "lang": "भाषा", "circuit": "सर्किट बनाइए। उसे चलते देखिए।", "physics": "एक मशीन बनाएँ। उसे चलते देखें।", "chemistry": "उड़ेलें। देखें क्या होता है।", "install": "इंस्टॉल करें"},
+  hu: {"h": "Mit szeretnél megnyitni?", "s": "Négy ingyenes alkalmazás, amely a böngésződben fut.", "site": "Weboldal", "whiteboard": "Gondolkodj egy végtelen lapon.", "open": "Alkalmazás megnyitása", "dark": "Sötét mód", "lang": "Nyelv", "circuit": "Építs egy áramkört. Nézd, ahogy működik.", "physics": "Építs gépet. Nézd, ahogy mozog.", "chemistry": "Öntsd bele. Nézd, mi történik.", "install": "Telepítés"},
+  it: {"h": "Che cosa vuoi aprire?", "s": "Quattro app gratuite che funzionano nel browser.", "site": "Visita il sito", "whiteboard": "Pensa su una pagina infinita.", "open": "Apri l’app", "dark": "Modalità scura", "lang": "Lingua", "circuit": "Costruisci un circuito. Guardalo funzionare.", "physics": "Costruisci una macchina. Guardala muoversi.", "chemistry": "Versa. Guarda che succede.", "install": "Installa"},
+  ja: {"h": "どれを開きますか？", "s": "ブラウザで動く、4つの無料アプリ。", "site": "サイトを見る", "whiteboard": "果てしないページで 考えよう。", "open": "アプリを開く", "dark": "ダークモード", "lang": "言語", "circuit": "回路を組んで、 動くのを見よう。", "physics": "機械を組み立てよう。 動くのを見よう。", "chemistry": "注いでみる。 何が起きる？", "install": "インストール"},
+  pt: {"h": "O que você quer abrir?", "s": "Quatro apps gratuitos que funcionam no navegador.", "site": "Ver o site", "whiteboard": "Pense numa página sem fim.", "open": "Abrir a app", "dark": "Modo escuro", "lang": "Idioma", "circuit": "Monte um circuito. Veja-o funcionar.", "physics": "Construa uma máquina. Veja-a se mover.", "chemistry": "Despeje. Veja o que acontece.", "install": "Instalar"},
+  ru: {"h": "Что вы хотите открыть?", "s": "Четыре бесплатных приложения, которые работают в браузере.", "site": "Перейти на сайт", "whiteboard": "Думайте на бесконечной странице.", "open": "Открыть приложение", "dark": "Тёмная тема", "lang": "Язык", "circuit": "Соберите схему. Посмотрите, как она работает.", "physics": "Соберите машину. Смотрите, как она движется.", "chemistry": "Налейте. Смотрите, что будет.", "install": "Установить"},
+  es: {"h": "¿Qué quieres abrir?", "s": "Cuatro apps gratuitas que funcionan en tu navegador.", "site": "Ver el sitio", "whiteboard": "Piensa en una página infinita.", "open": "Abrir la app", "dark": "Modo oscuro", "lang": "Idioma", "circuit": "Construye un circuito. Míralo funcionar.", "physics": "Construye una máquina. Mira cómo se mueve.", "chemistry": "Viértelo. Mira qué pasa.", "install": "Instalar"},
+  tr: {"h": "Hangisini açmak istersiniz?", "s": "Tarayıcınızda çalışan dört ücretsiz uygulama.", "site": "Siteye git", "whiteboard": "Sonsuz bir sayfada düşünün.", "open": "Uygulamayı aç", "dark": "Karanlık mod", "lang": "Dil", "circuit": "Bir devre kurun. Çalışmasını izleyin.", "physics": "Bir makine kurun. Hareketini izleyin.", "chemistry": "Dökün. Ne olacağını görün.", "install": "Yükle"},
+  uk: {"h": "Що ви хочете відкрити?", "s": "Чотири безкоштовні застосунки, що працюють у браузері.", "site": "Перейти на сайт", "whiteboard": "Думайте на нескінченній сторінці.", "open": "Відкрити застосунок", "dark": "Темна тема", "lang": "Мова", "circuit": "Зберіть схему. Подивіться, як вона працює.", "physics": "Складіть машину. Дивіться, як вона рухається.", "chemistry": "Налийте. Дивіться, що буде.", "install": "Встановити"},
 };
 const root = document.documentElement, $ = (q) => document.querySelector(q), sys = matchMedia('(prefers-color-scheme: dark)'), list = $('#lang-list'), btn = $('#lang-btn'), sw = $('#theme-switch');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* no storage */ } } };
@@ -177,6 +181,13 @@ sys.onchange = mark;
 
 /* Also when one comes back here from a site, or chooses in another tab. */
 const both = () => { language(); theme(); }; both(); addEventListener('storage', both); addEventListener('pageshow', (e) => { if (e.persisted) both(); });
+
+/* ---- Installed: a launcher. Each app opens in a window of its own (or a tab), and this one stays. ---- */
+const alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, get = $('#install'); let offer = null;
+if (alone) for (const a of document.querySelectorAll('a[href^="http"]')) { a.target = '_blank'; a.rel = 'noopener'; }
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offer = e; get.hidden = false; }); addEventListener('appinstalled', () => { get.hidden = true; });
+get.onclick = async () => { if (!offer) return; const e = offer; offer = null; get.hidden = true; await e.prompt(); };
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('/sw.js', { scope: '/index.html' }).catch(() => {});
 </script>
 </body>
 </html>

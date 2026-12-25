@@ -1,0 +1,17 @@
+{
+  "name": "Whiteboard & Labs",
+  "short_name": "Whiteboard & Labs",
+  "description": "Opens Whiteboard, Circuit Lab, Physics Lab and Chemistry Lab.",
+  "id": "/launcher",
+  "start_url": "/index.html",
+  "scope": "/index.html",
+  "display": "standalone",
+  "background_color": "#fbfbfa",
+  "theme_color": "#fbfbfa",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
